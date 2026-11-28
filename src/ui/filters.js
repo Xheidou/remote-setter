@@ -81,3 +81,24 @@ export function filterClimbs(list, a, f, typeOf, favs) {
   out.sort((SORTS[f.sort] || SORTS.rec).fn);
   return out;
 }
+
+// Blocs proches d'un bloc c à l'angle a, critères dans l'ordre :
+//   1. la cotation : même cotation (Font), plus `above` bloc(s) une demi-cotation au-dessus (6b -> 6b+) ;
+//   2. le style : même type de prise de main dominant d'abord ;
+//   3. le nombre de répétitions à cet angle.
+// Bloc créé : sa cotation proposée (gradeD). Renvoie [{c, v, grade, sameStyle, up}] (up = cran au-dessus).
+export function recommend(list, c, a, typeOf, {same = 3, above = 1} = {}) {
+  const v = view(c, a), d = c.created ? c.gradeD : v.diff != null ? Math.round(v.diff) : null;
+  if (d == null) return [];
+  const dom = holdProfile(c, typeOf).dom, pool = [];
+  for (const x of list) {
+    if (x === c || x.id === c.id) continue;
+    const w = view(x, a);
+    if (!w.here || w.diff == null) continue;
+    const g = Math.round(w.diff);
+    if (g !== d && g !== d + 1) continue;
+    pool.push({c: x, v: w, grade: g, sameStyle: !!dom && holdProfile(x, typeOf).dom === dom, up: g === d + 1});
+  }
+  const order = (p, q) => q.sameStyle - p.sameStyle || q.v.asc - p.v.asc;
+  return [...pool.filter(x => !x.up).sort(order).slice(0, same), ...pool.filter(x => x.up).sort(order).slice(0, above)];
+}

@@ -16,6 +16,8 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;
   display:grid;grid-template-columns:360px minmax(0,1fr);height:100dvh}
 h1{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:0;letter-spacing:.01em}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{border-radius:8px;flex:none}
 h2{font:600 20px/1.1 "Barlow Condensed",sans-serif;margin:0}
 label,.lab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;font-size:15px;margin-bottom:6px}
 output{font-variant-numeric:tabular-nums;color:var(--accent-ink);font-weight:600;white-space:nowrap}
@@ -205,6 +207,19 @@ main{position:relative;overflow:hidden;background:var(--scene)}
 .eactions button,.factions button{flex:none}                /* passer à la ligne plutôt que rétrécir */
 .eactions .primary{margin-left:auto;background:var(--ink);color:var(--panel);border-color:var(--ink)}
 body.editing .fiche{display:none!important}
+/* Blocs proches (fiche) */
+.reco{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:8px}
+.reco-h{margin:0;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.reco-h small{text-transform:none;letter-spacing:0;font-weight:500}
+#fRecoList{display:flex;flex-direction:column}
+.recorow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-radius:6px;padding:5px 6px;cursor:pointer;min-height:36px}
+.recorow:hover{background:var(--soft)}
+.recorow .rn{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recorow .rg{font:700 16px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.recorow .ra{font-size:12px;color:var(--muted);white-space:nowrap;text-align:right;min-width:64px}
+.recorow .rs{grid-column:1/4;display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.recorow .rs .style{font-size:12px}
+.uptag{font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;background:color-mix(in srgb,#f59e0b 18%,transparent);color:light-dark(#b45309,#fbbf24)}
 
 /* Éléments propres au téléphone, masqués sur grand écran */
 .mbar,.mhead,.scrim,.ftoggle,.views .sm{display:none}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Remote setter : un panneau incliné et trois prises allumées (départ, main, top) -->
+  <rect width="64" height="64" rx="14" fill="#15181b"/>
+  <path d="M14 52 L20 12 L44 12 L50 52 Z" fill="#23272c" stroke="#3b4148" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="27" cy="43" r="4.5" fill="#22c55e"/>
+  <circle cx="35" cy="31" r="4.5" fill="#06b6d4"/>
+  <circle cx="30" cy="20" r="4.5" fill="#d946ef"/>
+</svg>

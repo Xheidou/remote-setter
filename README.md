@@ -1,4 +1,4 @@
-# Board 3D
+# Remote setter
 
 Visualiseur 3D de boards d'escalade (Kilter, Tension, MoonBoard, Decoy, Grasshopper), dans une salle d'escalade virtuelle. On choisit une board, son angle et la hauteur de son kicker, puis un bloc : ses prises s'allument, à leur vraie forme et à leur vraie place, pour juger des dimensions et de l'inclinaison à l'échelle humaine.
 
@@ -6,6 +6,7 @@ Visualiseur 3D de boards d'escalade (Kilter, Tension, MoonBoard, Decoy, Grasshop
 - Prises modelées d'après leur contour réel, leur type (réglette, bac, plat, pince, trou…) et leur orientation, avec le trou de vis
 - Angle et hauteur du kicker réglables, cotation et répétitions selon l'angle
 - Allumer le bloc sur sa board en Bluetooth (Kilter, Tension, Decoy, Grasshopper, MoonBoard ; Chrome, Edge ou Android)
+- Blocs proches d'un bloc : même cotation (et un cran au-dessus), même style de prises, les plus répétés
 - Créer ses blocs en touchant les prises (ou une variante d'un bloc existant), gardés dans le navigateur et partageables par lien
 - Cadrages « Board » (face au panneau) et « Bloc » ; navigation comme une carte (glisser, zoom vers le pointeur, double-clic sur une prise) ; mesure de hauteur et de distance entre prises au clic
 

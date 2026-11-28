@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Board 3D</title>
-<meta name="description" content="Visualiseur 3D de boards d'escalade (Kilter, Tension, MoonBoard, Decoy, Grasshopper) : prises, dimensions et inclinaison à l'échelle.">
+<title>Remote setter</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#15181b">
+<meta name="description" content="Remote setter, visualiseur 3D de boards d'escalade (Kilter, Tension, MoonBoard, Decoy, Grasshopper) : prises, dimensions et inclinaison à l'échelle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +16,7 @@
 <!-- Panneau : uniquement les blocs (la board et ses réglages sont sur la scène).
      Sur téléphone : feuille plein écran ouverte par le bouton « Blocs » -->
 <aside id="blocsPanel" aria-label="Blocs">
-  <h1>Board 3D</h1>
+  <h1 class="brand"><img src="./favicon.svg" alt="" width="30" height="30">Remote setter</h1>
   <div class="mhead">
     <h2>Blocs</h2>
     <button type="button" class="xbtn" id="blocsClose" aria-label="Fermer la recherche">✕</button>
@@ -160,6 +162,10 @@
     <p class="fmeta" id="fMeta"></p>
     <div class="fangles" id="fAngles" role="group" aria-label="Cotation selon l'angle"></div>
     <div class="allangles" id="fAllAngles" hidden></div>
+    <div class="reco" id="fReco" hidden>
+      <p class="reco-h">Blocs proches <small id="fRecoSub"></small></p>
+      <div id="fRecoList" role="list"></div>
+    </div>
     <div class="factions">
       <button type="button" id="aEdit" hidden>Modifier</button>
       <button type="button" id="aShare">Copier le lien</button>

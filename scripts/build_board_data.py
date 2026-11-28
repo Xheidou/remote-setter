@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_board_data.py — produit en UNE commande les données de Board 3D.
+build_board_data.py — produit en UNE commande les données de Remote setter.
 
     npm run data                 (= python3 scripts/build_board_data.py)
 
@@ -184,7 +184,7 @@ def log(*a):
 
 # ------------------------------------------------------------------------------ téléchargements
 def http_get(url, dest=None, timeout=120):
-    req = urllib.request.Request(url, headers={"User-Agent": "board3d-data/2", "Accept-Encoding": "gzip"})
+    req = urllib.request.Request(url, headers={"User-Agent": "remote-setter-data/2", "Accept-Encoding": "gzip"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         if dest is None:
             data = r.read()

@@ -1,4 +1,4 @@
-// Board 3D — visualiseur 3D de boards d'escalade
+// Remote setter — visualiseur 3D de boards d'escalade
 import * as THREE from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {ROLES, TYPES, DIRS, fmt, nf} from './config.js';
@@ -6,7 +6,7 @@ import {holdGeometry, ringGeometry} from './holds/geometry.js';
 import {mergeHolds, paintHold, commitPaint, holdMaterial, pickHold} from './holds/merge.js';
 import {MAT, ROOM, buildRoom, finishTex, textSprite, matArea, faceBox, mergeStatic, steel, steelLight} from './scene/room.js';
 import {store, loadManifest, loadBoard, openClimbs, climbsAt, hasClimbsAt, loadClimb, climbKey, boardList, importData} from './data.js';
-import {GRADES, GMIN, GMAX, TYPE_ORDER, gradeFont, view, holdProfile, filterClimbs, defaultFilters, activeCount, SORTS} from './ui/filters.js';
+import {GRADES, GMIN, GMAX, TYPE_ORDER, gradeFont, view, holdProfile, filterClimbs, defaultFilters, activeCount, SORTS, recommend} from './ui/filters.js';
 import {climbLeds, boardBytes} from './ble/protocol.js';
 import {bleSupported, bleAllowed, connectBoard} from './ble/connection.js';
 import {createdKey, parseCreatedKey, isCreatedKey, cycleRole, setRole, checkClimb, roleCounts, newDraftId, upsertDraft, removeDraft, sanitizeDrafts} from './editor/creations.js';
@@ -413,6 +413,7 @@ function resetFilters() { Object.assign(F, defaultFilters(), {sort: F.sort, q: F
 
 const PAGE = 20;
 let results = [], shown = 0, resultsRaf = 0, resultsTimer = 0, resultsSeq = 0;
+let atAngle = null;                                  // tous les blocs de la board à l'angle courant (sans filtres)
 // Liste déjà en mémoire : au prochain affichage ; sinon on attend un peu (curseur d'angle qu'on fait glisser)
 function scheduleResults() {
   cancelAnimationFrame(resultsRaf); clearTimeout(resultsTimer);
@@ -435,6 +436,7 @@ async function computeResults() {
   }
   // une demande plus récente a pris le relais, ou l'angle / la board ont changé pendant le chargement
   if (seq !== resultsSeq || !state.board || state.board.id !== id || state.angle !== a) return;
+  atAngle = {id, a, list}; renderRecos();
   results = filterClimbs(list, a, F, typeOf, boardFavs);
   shown = 0; $('list').textContent = '';
   const n = results.length, word = `bloc${n > 1 ? 's' : ''}`;
@@ -475,6 +477,35 @@ function markCurrent() {
   for (const r of $('list').children) if (r.dataset.id) r.setAttribute('aria-current', String(!!state.climb && r.dataset.id === state.climb.id));
 }
 
+/* ---------- Blocs proches ---------- */
+// Même cotation (puis un bloc une demi-cotation au-dessus), même style de prises, puis les plus répétés ;
+// parmi tous les blocs de la board à l'angle courant, sans tenir compte des filtres de la liste.
+let recoKey = '';
+function renderRecos() {
+  const c = state.climb, box = $('fReco');
+  const ok = c && state.board && atAngle && atAngle.id === state.board.id && atAngle.a === state.angle;
+  const key = ok ? `${c.id}|${c.gradeD || ''}|${state.angle}|${atAngle.list.length}` : '';
+  if (key && key === recoKey) return;
+  recoKey = key;
+  const recs = ok ? recommend(atAngle.list, c, state.angle, typeOf) : [];
+  box.hidden = !recs.length;
+  const list = $('fRecoList'); list.textContent = '';
+  if (!recs.length) return;
+  $('fRecoSub').textContent = `· ${gradeFont(recs[0].up ? recs[0].grade - 1 : recs[0].grade)} à ${state.angle}°`;
+  for (const r of recs) {
+    const b = el('button', 'recorow'); b.type = 'button'; b.setAttribute('role', 'listitem');
+    b.append(el('span', 'rn', r.c.name), el('span', 'rg', shortGrade(r.v.grade)), el('span', 'ra', `${nf.format(r.v.asc)} répét.`));
+    const s = el('span', 'rs'), sb = styleBadge(holdProfile(r.c, typeOf));
+    if (r.up) s.append(el('span', 'uptag', 'un cran au-dessus'));
+    if (sb) s.append(sb);
+    if (r.c.setter) s.append(el('span', null, r.c.setter));
+    b.append(s);
+    b.title = r.up ? 'Une demi-cotation au-dessus, pour progresser' : r.sameStyle ? 'Même cotation, même style de prises' : 'Même cotation';
+    b.addEventListener('click', () => selectClimb(r.c));
+    list.appendChild(b);
+  }
+}
+
 /* ---------- Fiche du bloc ---------- */
 // Angles : seulement ceux où le bloc a des répétitions ; 30°, 40°, 50° (et l'angle courant) en accès direct,
 // les autres dans « Tous les angles »
@@ -498,6 +529,7 @@ function renderFiche() {
     const st = $('fStyle'), sb = styleBadge(holdProfile(c, typeOf)); st.textContent = '';
     if (sb) st.append('Style', sb);
     $('fAngles').hidden = true; $('fAllAngles').hidden = true;
+    renderRecos();
     if (mq.matches) relayout();
     return;
   }
@@ -533,6 +565,7 @@ function renderFiche() {
     r.append(el('span', null, `${s[0]}°`), el('span', null, shortGrade(s[1])), el('span', 'm', `${nf.format(s[2])} répét.`), el('span', 'm', s[3] != null ? `★ ${fmt(s[3], 1)}` : ''));
     r.addEventListener('click', () => applyAngle(s[0])); all.appendChild(r);
   }
+  renderRecos();
   const i = results.findIndex(r => r.c.id === c.id);
   $('fPrev').disabled = i <= 0; $('fNext').disabled = !results.length || i >= results.length - 1;
   if (mq.matches) relayout();

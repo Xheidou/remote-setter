@@ -1,4 +1,4 @@
-# Feuille de route — Board 3D
+# Feuille de route — Remote setter
 
 État au 25 novembre 2026 : site en ligne (GitHub Pages), 16 boards réelles, prises modelées selon leur contour, leur type et leur orientation (formes validées), salle d'escalade en 3D, données régénérées et contrôlées chaque nuit, interface pensée aussi pour le téléphone.
 
@@ -73,7 +73,7 @@ Valeur : ★ utile · ★★ important · ★★★ ce qui distingue le projet.
 |---|---|---|---|---|
 | Analyse des mouvements | Distances entre prises successives comparées à la taille et à l'allonge ; repérer jetés et mouvements « pour grands » | M | ★★★ | 5 (en dernier) |
 | Profil du bloc | Proportion de réglettes, bacs, plats, pinces (déjà résumé) ; style « physique » ou « technique » | S | ★★ | 2 |
-| Recommandations | Blocs proches d'un bloc donné (mêmes types de prises, même cotation) | M | ★★ | 3 |
+| ~~Recommandations~~ ✅ | « Blocs proches » dans la fiche : même cotation (et un bloc une demi-cotation au-dessus), puis même style de prises, puis les plus répétés ; aussi pour un bloc créé coté | M | ★★ | 3 |
 | Mode entraînement | Séances, circuits, minuteur | L | ★ | 4 |
 
 ## 6. Création et lien avec la board réelle
@@ -101,8 +101,10 @@ Valeur : ★ utile · ★★ important · ★★★ ce qui distingue le projet.
 
 ## Prochaines étapes proposées
 
-1. ~~Regrouper les maillages et adapter la qualité graphique au téléphone (performance).~~ ✅
-2. ~~Ajouter les contrôles de génération.~~ ✅
-3. ~~Refonte du panneau (board / recherche de blocs / fiche bloc), filtres, tri, liens partageables et fichiers de blocs découpés.~~ ✅
-4. Écrire à Boardsesh et à CruxCoach.
-5. ~~Éditeur de blocs et variantes d'un bloc existant~~ ✅ ; l'analyse des mouvements en dernier.
+Fait : performance (maillages, qualité adaptative, rendu à la demande), contrôles de génération, refonte de l'interface et parcours téléphone, cadrages et navigation, éditeur de blocs et variantes, allumage Bluetooth (validé avec nRF Connect), 16 boards, nom « Remote setter », blocs proches.
+
+1. Avant toute diffusion : écrire à Boardsesh et à CruxCoach (messages prêts), droits sur les contours, licence du projet, marques.
+2. Essayer l'allumage sur de vraies boards (Kilter v2/v3, Tension, MoonBoard).
+3. Recherche par prises (et signaler un bloc créé identique à un bloc existant), lecture du bloc, comparaison d'angles, historique et listes.
+4. Vérification visuelle automatique dans la CI ; version installable (PWA).
+5. Réalité augmentée, mode entraînement ; l'analyse des mouvements en dernier.
