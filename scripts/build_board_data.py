@@ -114,6 +114,29 @@ BOARDS = {
         name="Kilter Board Original 12×12", maker="Kilter", board="kilter", layout=1, size=10, sets=[1, 20],
         edges=(0, 144, 0, 156), kicker_top=12, width_in=144, panel_in=144, kicker=[0.46, 0.46, 0.91],
         note="12' × 12' + kicker exposé de 1,5 à 3' (Kilter)"),
+    # Autres tailles de la Kilter Original (même layout 1, mêmes sets ; bords = tailles produit Boardsesh)
+    "kilter-12x14": dict(
+        name="Kilter Board Original 12×14 (Commercial)", maker="Kilter", board="kilter", layout=1, size=7, sets=[1, 20],
+        edges=(0, 144, 0, 180), kicker_top=12, width_in=144, panel_in=168, kicker=[0.46, 0.46, 0.91],
+        note="12' × 14' + kicker exposé de 1,5 à 3' (Kilter, format commercial) ; 51 prises du haut sans contour (forme générique)"),
+    "kilter-8x12": dict(
+        name="Kilter Board Original 8×12", maker="Kilter", board="kilter", layout=1, size=8, sets=[1, 20],
+        edges=(24, 120, 0, 156), kicker_top=12, width_in=96, panel_in=144, kicker=[0.46, 0.46, 0.91],
+        note="8' × 12' + kicker exposé de 1,5 à 3' (Kilter, format maison)"),
+    "kilter-7x10": dict(
+        name="Kilter Board Original 7×10", maker="Kilter", board="kilter", layout=1, size=14, sets=[1, 20],
+        edges=(28, 116, 36, 156), kicker_top=36, width_in=84, panel_in=120, kicker=[0.46, 0.46, 0.91],
+        note="7' × 10' (Kilter, petit format) ; pas de prises sur le kicker ; hauteur du kicker estimée"),
+    "kilter-12x12-nokick": dict(
+        name="Kilter Board Original 12×12 sans kicker", maker="Kilter", board="kilter", layout=1, size=27, sets=[1, 20],
+        edges=(0, 144, 12, 156), kicker_top=12, width_in=144, panel_in=144, kicker=[0.46, 0.46, 0.91],
+        note="12' × 12' sans prises sur le kicker (Kilter)"),
+    # Plus grand format Kilter : 16' × 12' « Super Wide » (taille 28, 641 LED), 16" de prises en plus de chaque
+    # côté de la 12×12 ; les blocs de la 12×12 y sont tous compatibles.
+    "kilter-superwide": dict(
+        name="Kilter Board Original 16×12 (Super Wide)", maker="Kilter", board="kilter", layout=1, size=28, sets=[1, 20],
+        edges=(-24, 168, 0, 156), kicker_top=12, width_in=192, panel_in=144, kicker=[0.46, 0.46, 0.91],
+        note="16' × 12' + kicker exposé de 1,5 à 3' (Kilter, format Super Wide)"),
     "kilter-homewall": dict(
         name="Kilter Board Homewall 10×12 (Full Ride)", maker="Kilter", board="kilter", layout=8, size=25,
         sets=[26, 27, 28, 29], edges=(-56, 56, -12, 144), kicker_top=0, width_in=120, panel_in=144,

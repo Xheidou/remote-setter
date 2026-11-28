@@ -143,8 +143,8 @@ function buildBoard(b) {
     const onKick = y < 0, hx = x - W / 2;
     let re, depth;
     if (built) { re = built.re; depth = built.depth; if (built.bolt) bolts.push({b: built.bolt, x: hx, y, onKick}); }
-    else { re = 0.035; depth = 0.035; }
-    items[onKick ? 'kick' : 'panel'].push(built ? {id, geo: built.geo, x: hx, y, z: 0.001, hole: built.hole} : {id, geo: fallbackGeo, x: hx, y, z: 0.001, s: [re, re, re * 0.5]});
+    else { re = 0.045; depth = 0.035; }                // prise sans contour : forme générique de taille moyenne
+    items[onKick ? 'kick' : 'panel'].push(built ? {id, geo: built.geo, x: hx, y, z: 0.001, hole: built.hole} : {id, geo: fallbackGeo, x: hx, y, z: 0.001, s: [re, re * 0.85, re * 0.5]});
     if (built) built.geo.dispose();
     holds.set(id, {shade, type, dir, foot, flat, re, depth, onKick, x: hx, y});
   }
@@ -751,6 +751,7 @@ async function selectBoard(id, want = {}) {
   kickerUI(b, bp.kicker);
   renderBoardSummary();
   applyAngle(want.angle ?? bp.angle ?? b.angles.def);
+  applyViewOffset();                                  // le champ de vision dépend de la largeur de la board
   goView(state.view, true);
   const [, wanted] = await Promise.all([computeResults(),
     !want.climb ? null : isCreatedKey(want.climb) ? sharedClimb(want.climb, want.name) : findClimb(id, want.climb)]);
@@ -845,14 +846,29 @@ function frameOn(points, margin) {
   for (let e = -rad(state.angle); ; e += rad(2)) {
     const dir = new THREE.Vector3(0, Math.sin(e), Math.cos(e));               // de la cible vers la caméra
     const fwd = dir.clone().negate(), right = new THREE.Vector3().crossVectors(fwd, UP).normalize(), up = new THREE.Vector3().crossVectors(right, fwd);
-    let d = 0;
-    for (const p of points) {
-      const q = p.clone().sub(c), z = q.dot(fwd);
-      d = Math.max(d, Math.abs(q.dot(up)) / tv - z, Math.abs(q.dot(right)) / th - z);
+    const q = new THREE.Vector3();
+    const fit = cc => {                                  // distance pour que tous les points tiennent dans l'image
+      let d = 0;
+      for (const p of points) { q.subVectors(p, cc); const z = q.dot(fwd); d = Math.max(d, Math.abs(q.dot(up)) / tv - z, Math.abs(q.dot(right)) / th - z); }
+      return d;
+    };
+    // Recentrage vertical : vu d'en bas, le haut d'un panneau en dévers est plus proche donc plus grand ; on
+    // décale la cible le long de la verticale de l'image pour que les marges du haut et du bas s'équilibrent
+    const cc = c.clone();
+    let d = fit(cc);
+    for (let k = 0; k < 3; k++) {
+      let hi = null, lo = null;
+      for (const p of points) {
+        q.subVectors(p, cc); const u = q.dot(up), D = d + q.dot(fwd), t = u / D;
+        if (!hi || t > hi.t) hi = {t, u, D};
+        if (!lo || t < lo.t) lo = {t, u, D};
+      }
+      cc.addScaledVector(up, (hi.u * lo.D + lo.u * hi.D) / (hi.D + lo.D));
+      d = fit(cc);
     }
     d = Math.max(controls.minDistance, d * margin);
-    const pos = c.clone().addScaledVector(dir, d);
-    if (pos.y >= MIN_EYE || e > 0.6) return {pos, tgt: c};
+    const pos = cc.clone().addScaledVector(dir, d);
+    if (pos.y >= MIN_EYE || e > 0.6) return {pos, tgt: cc};
   }
 }
 function startTween(pos, tgt, instant) {
@@ -885,9 +901,10 @@ function applyViewOffset() {
   }
   const dy = inset.T - inset.B;
   inset.fullH = H + Math.abs(dy);
-  // écran en hauteur (téléphone) : champ élargi pour garder ~30° en largeur, sinon la caméra devrait reculer
-  // au-delà du mur de la salle pour voir toute la board
-  camera.fov = Math.min(72, Math.max(48, 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(rad(15)) * inset.fullH / W))));
+  // zone libre étroite (téléphone en hauteur, board très large) : champ élargi pour voir toute la largeur de la
+  // board depuis ~7,8 m au plus (au-delà, la caméra sortirait de la salle) ; au moins ~30° en largeur
+  const halfW = Math.max(Math.tan(rad(15)), (state.board ? state.board.width / 2 * 1.08 : 1.8) / 7.8);
+  camera.fov = Math.min(76, Math.max(48, 2 * THREE.MathUtils.radToDeg(Math.atan(halfW * inset.fullH / Math.max(1, W - inset.L)))));
   camera.aspect = (W + inset.L) / inset.fullH;
   if (inset.L || dy) camera.setViewOffset(W + inset.L, inset.fullH, 0, dy < 0 ? -dy : 0, W, H); else camera.clearViewOffset();
   camera.updateProjectionMatrix();

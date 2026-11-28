@@ -1,6 +1,6 @@
 # Feuille de route — Board 3D
 
-État au 25 novembre 2026 : site en ligne (GitHub Pages), 11 boards réelles, prises modelées selon leur contour, leur type et leur orientation (formes validées), salle d'escalade en 3D, données régénérées et contrôlées chaque nuit, interface pensée aussi pour le téléphone.
+État au 25 novembre 2026 : site en ligne (GitHub Pages), 16 boards réelles, prises modelées selon leur contour, leur type et leur orientation (formes validées), salle d'escalade en 3D, données régénérées et contrôlées chaque nuit, interface pensée aussi pour le téléphone.
 
 Effort : **S** = quelques heures · **M** = quelques jours · **L** = une à plusieurs semaines.
 Valeur : ★ utile · ★★ important · ★★★ ce qui distingue le projet.
@@ -29,7 +29,7 @@ Valeur : ★ utile · ★★ important · ★★★ ce qui distingue le projet.
 | Alerte d'échec | E-mail GitHub en cas d'échec et résumé des contrôles en place ; reste en option : Discord/Slack | S | ★ | 1 |
 | ~~Garde-fou des 60 jours~~ ✅ | Chaque nuit, la tâche planifiée se réactive par l'API GitHub (sans commit) ; à vérifier au bout de 60 jours sans push | S | ★ | 1 |
 | Suivre CruxCoach | Types fusionnés sur `feat/0.2.5-release` (commit figé `386094b`, vérifié le 25/11 : rien de plus récent) ; repasser sur main quand ils y arriveront ; étiquettes déjà disponibles pour Decoy, Grasshopper, ShinyWall, So iLL | S | ★★ | continu |
-| Nouvelles boards | ✅ Decoy Dungeon Trainer et Grasshopper GrandMaster (12×12, kicker estimé). Reste : So iLL (étiquettes CruxCoach vides), Touchstone (pas d'étiquettes), Kilter Original autres tailles (7×10, 8×12, 12×14…) ; vérifier les dimensions physiques et kickers réels | M | ★★ | 2–3 |
+| Nouvelles boards | ✅ Decoy Dungeon Trainer et Grasshopper GrandMaster (12×12, kicker estimé). ✅ Kilter Original dans toutes ses tailles : 12×12, 12×12 sans kicker, 12×14 (51 prises du haut sans contour, forme générique), 16×12 Super Wide (641 prises), 8×12, 7×10. Reste : So iLL (étiquettes CruxCoach vides), Touchstone (pas d'étiquettes), autres tailles Homewall ; vérifier les dimensions physiques et kickers réels | M | ★★ | 2–3 |
 | Positions MoonBoard exactes | Remplacer la grille reconstruite par des mesures réelles | M | ★ | 3 |
 | Kicker Tension | Trouver ou mesurer la hauteur réelle | S | ★ | continu |
 
